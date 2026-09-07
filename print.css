@@ -181,6 +181,28 @@
    setting. */
 @media print {
   @supports (not (print-color-adjust: exact)) and (not (-webkit-print-color-adjust: exact)) {
+    /* border-color (unlike background) always prints regardless of the
+       browser's "print backgrounds" setting, so a solid corner triangle
+       built from borders reads as a filled mark even though the cell
+       itself can't carry a background fill here. */
+    .cell-well.positive,
+    .cell-control {
+      position: relative;
+    }
+
+    .cell-well.positive::before,
+    .cell-control::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 12px 12px 0;
+      border-color: transparent #000 transparent transparent;
+    }
+
     .cell-well.positive {
       background: transparent !important;
       color: #000 !important;
@@ -202,7 +224,10 @@
     .cell-well.uncertain::after {
       background: none !important;
       border: 2px dashed #000 !important;
-      inset: 1px;
+      top: 1px;
+      right: 1px;
+      bottom: 1px;
+      left: 1px;
     }
 
     .cell-well.uncertain .well-abbr,
